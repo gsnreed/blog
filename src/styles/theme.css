@@ -6,11 +6,13 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
+  --color-border: var(--border-color);
   --font-app: var(--font-google-sans-code);
 }
 
-/* Light theme values */
+/* Light theme values.
+ * Note: the border colour is --border-color (not AstroPaper's original --border)
+ * because daisyUI uses --border for border width. */
 :root,
 [data-theme="light"] {
   --background: #fdfdfd;
@@ -19,7 +21,7 @@
   --accent-foreground: #ffffff;
   --muted: #e6e6e6;
   --muted-foreground: #6b7280;
-  --border: #ece9e9;
+  --border-color: #ece9e9;
 }
 
 /* Dark theme values */
@@ -30,5 +32,5 @@
   --accent-foreground: #ffffff;
   --muted: #343f60;
   --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  --border-color: #ab4b08;
 }

@@ -1,5 +1,83 @@
 @import "tailwindcss";
 @import "./theme.css";
+
+/*
+ * daisyUI components. Built-in themes are off; the two themes below are
+ * named "light" and "dark" so AstroPaper's existing data-theme toggle
+ * switches daisyUI too. Colours come from theme.css, the single source of truth.
+ */
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: var(--background);
+  --color-base-200: color-mix(
+    in oklab,
+    var(--background) 94%,
+    var(--foreground)
+  );
+  --color-base-300: var(--muted);
+  --color-base-content: var(--foreground);
+  --color-primary: var(--accent);
+  --color-primary-content: var(--accent-foreground);
+  --color-secondary: var(--accent);
+  --color-secondary-content: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-accent-content: var(--accent-foreground);
+  --color-neutral: var(--foreground);
+  --color-neutral-content: var(--background);
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #16a34a;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: var(--background);
+  --color-base-200: color-mix(in oklab, var(--background) 45%, var(--muted));
+  --color-base-300: var(--muted);
+  --color-base-content: var(--foreground);
+  --color-primary: var(--accent);
+  --color-primary-content: var(--accent-foreground);
+  --color-secondary: var(--accent);
+  --color-secondary-content: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-accent-content: var(--accent-foreground);
+  --color-neutral: var(--muted);
+  --color-neutral-content: var(--foreground);
+  --color-info: #38bdf8;
+  --color-info-content: #0c1222;
+  --color-success: #4ade80;
+  --color-success-content: #0c1222;
+  --color-warning: #fbbf24;
+  --color-warning-content: #0c1222;
+  --color-error: #f87171;
+  --color-error-content: #0c1222;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
 @import "./typography.css";
 @import "rehype-callouts/theme/obsidian";
 
