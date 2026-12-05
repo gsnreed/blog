@@ -5,6 +5,7 @@ export default {
     home: "Home",
     posts: "Posts",
     tags: "Tags",
+    projects: "Projects",
     about: "About",
     archives: "Archives",
     search: "Search",
@@ -47,6 +48,9 @@ export default {
 
     postsTitle: "Posts",
     postsDesc: "All the articles I've posted.",
+
+    projectsTitle: "Projects",
+    projectsDesc: "Things I've built, coded and written.",
 
     archivesTitle: "Archives",
     archivesDesc: "All the articles I've archived.",
