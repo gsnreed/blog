@@ -10,7 +10,11 @@ type Props = {
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
-const { title, description, ...props } = data;
+const { title, description, lang, ...props } = data;
+
+// Posts without a translation are listed in their original language.
+const isFallback =
+  Astro.currentLocale !== undefined && lang !== Astro.currentLocale;
 ---
 
 <li class="my-6">
@@ -22,10 +26,20 @@ const { title, description, ...props } = data;
       "focus-visible:no-underline focus-visible:underline-offset-0",
     ]}
   >
-    <Heading transition:name={toTransitionName(id)}>
+    <Heading
+      transition:name={toTransitionName(id)}
+      lang={isFallback ? lang : undefined}
+    >
       {title}
     </Heading>
   </a>
+  {
+    isFallback && (
+      <span class="badge badge-ghost badge-sm ms-2 align-middle uppercase">
+        {lang}
+      </span>
+    )
+  }
   <Datetime {...props} />
-  <p>{description}</p>
+  <p lang={isFallback ? lang : undefined}>{description}</p>
 </li>

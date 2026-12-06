@@ -74,4 +74,18 @@ export default {
     message: "Page Not Found",
     goHome: "Go back home",
   },
+  i18n: {
+    switchLanguage: "Read this page in English",
+    notTranslated: "This post is only available in {{language}} for now.",
+  },
+  projects: {
+    comingSoon: "Coming soon",
+    codeTitle: "Arduino & code",
+    codeDesc: "Sketches, wiring notes and source code from hardware tinkering.",
+    codeBadge: "Code",
+    papersTitle: "Papers",
+    papersDesc:
+      "Downloadable papers with ready-to-copy citations (BibTeX and more).",
+    papersBadge: "Research",
+  },
 } satisfies UIStrings;

@@ -2,6 +2,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import config from "@/config";
+import { DEFAULT_LOCALE, LOCALES } from "@/i18n/locales";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -18,6 +19,9 @@ const posts = defineCollection({
       tags: z.array(z.string()).default(["others"]),
       ogImage: image().or(z.string()).optional(),
       description: z.string(),
+      // Language the post is written in. A translation shares its file name
+      // (and sub-folders) with the original, e.g. `_de/my-post.md`.
+      lang: z.enum(LOCALES).default(DEFAULT_LOCALE),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
       hideToc: z.boolean().optional(),

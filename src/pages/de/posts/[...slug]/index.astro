@@ -1,0 +1,10 @@
+---
+import Page from "../../../posts/[...slug]/index.astro";
+import { getPostDetailPaths } from "@/utils/getLocalizedStaticPaths";
+
+export async function getStaticPaths() {
+  return getPostDetailPaths("de");
+}
+---
+
+<Page {...Astro.props} />

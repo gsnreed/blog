@@ -1,0 +1,10 @@
+---
+import type { GetStaticPaths } from "astro";
+import Page from "../../posts/[...page].astro";
+import { getPostListPaths } from "@/utils/getLocalizedStaticPaths";
+
+export const getStaticPaths = (({ paginate }) =>
+  getPostListPaths(paginate, "de")) satisfies GetStaticPaths;
+---
+
+<Page {...Astro.props} />
