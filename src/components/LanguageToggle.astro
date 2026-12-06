@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { useTranslations } from "@/i18n";
+import { LOCALES, LOCALE_LABELS } from "@/i18n/locales";
+import { getLocalizedPosts } from "@/utils/getLocalizedPosts";
+import { getUniqueTags } from "@/utils/getUniqueTags";
+
+type Props = {
+  /** Current page path without base, locale prefix or trailing slash. */
+  path: string;
+  locale: string;
+};
+
+const { path, locale } = Astro.props;
+
+// The header's nav styles (padding, hover colour) apply to this link.
+// With two languages this is a plain toggle to "the other one".
+const target = LOCALES.find(l => l !== locale) ?? LOCALES[0];
+const t = useTranslations(target);
+
+// Every page exists in every language (untranslated posts fall back to their
+// original language), except tag pages: a tag may only be used by one
+// language's posts. Send those to the tag list instead of a 404.
+let targetPath = path === "/" ? "" : path.replace(/^\//, "");
+const tagMatch = targetPath.match(/^tags\/([^/]+)/);
+if (tagMatch) {
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const tags = getUniqueTags(getLocalizedPosts(posts, target));
+  if (!tags.some(({ tag }) => tag === decodeURIComponent(tagMatch[1]))) {
+    targetPath = "tags";
+  }
+}
+if (targetPath === "404") targetPath = "";
+
+const href = getRelativeLocaleUrl(target, targetPath);
+---
+
+<a
+  href={href}
+  hreflang={target}
+  lang={target}
+  title={t.i18n.switchLanguage}
+  aria-label={t.i18n.switchLanguage}
+  class="focus-outline tracking-wide"
+>
+  {LOCALE_LABELS[target].short}
+</a>

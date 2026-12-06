@@ -74,4 +74,19 @@ export interface UIStrings {
     message: string;
     goHome: string;
   };
+  i18n: {
+    /** Accessible label of the language toggle, e.g. "Switch to German". */
+    switchLanguage: string;
+    /** Shown on a post that has no translation yet. `{{language}}` is the post's language. */
+    notTranslated: string;
+  };
+  projects: {
+    comingSoon: string;
+    codeTitle: string;
+    codeDesc: string;
+    codeBadge: string;
+    papersTitle: string;
+    papersDesc: string;
+    papersBadge: string;
+  };
 }

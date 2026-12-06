@@ -1,12 +1,15 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getLocalizedPosts } from "@/utils/getLocalizedPosts";
 import { getPostUrl } from "@/utils/getPostPaths";
 import config from "@/config";
 
 export async function GET() {
   const posts = await getCollection("posts");
-  const sortedPosts = getSortedPosts(posts);
+  const sortedPosts = getSortedPosts(
+    getLocalizedPosts(posts, config.site.lang)
+  );
 
   return rss({
     title: config.site.title,

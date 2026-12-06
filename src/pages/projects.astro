@@ -13,16 +13,14 @@ const t = useTranslations(locale);
 // Placeholder entries. These will move to a content collection later.
 const sections = [
   {
-    title: "Arduino & code",
-    description:
-      "Sketches, wiring notes and source code from hardware tinkering.",
-    badge: "Code",
+    title: t.projects.codeTitle,
+    description: t.projects.codeDesc,
+    badge: t.projects.codeBadge,
   },
   {
-    title: "Papers",
-    description:
-      "Downloadable papers with ready-to-copy citations (BibTeX and more).",
-    badge: "Research",
+    title: t.projects.papersTitle,
+    description: t.projects.papersDesc,
+    badge: t.projects.papersBadge,
   },
 ];
 ---
@@ -42,7 +40,9 @@ const sections = [
               <h2 class="card-title">{title}</h2>
               <p class="text-muted-foreground">{description}</p>
               <div class="card-actions justify-end">
-                <span class="btn btn-sm btn-disabled">Coming soon</span>
+                <span class="btn btn-sm btn-disabled">
+                  {t.projects.comingSoon}
+                </span>
               </div>
             </div>
           </li>
